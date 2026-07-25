@@ -1,0 +1,451 @@
+a. Create multiple components and render them on a single page.
+Code
+function Header() {
+return (
+<div>
+<h1>M.V.L.U College Placement Dashboard</h1>
+<hr />
+</div>
+);
+}
+export default Header;
+function Student() {
+return (
+<div>
+<h2>Student Profile</h2>
+<p>Name : Rabiya Qureshi</p>
+<p>Branch : Information Technology</p>
+<p>CGPA : 8.65</p>
+<p>Attendance : 88%</p>
+<hr />
+</div>
+);
+}
+export default Student;
+function Eligibility() {
+return (
+<div>
+<h2>Placement Eligibility</h2>
+<p>Minimum CGPA : 7</p>
+<p>Minimum Attendance : 75%</p>
+<p>Status : Eligible</p>
+<hr />
+</div>
+);
+}
+export default Eligibility;
+function Placement() {
+return (
+<div>
+<h2>Placement Statistics</h2>
+<p>Total Students : 180</p>
+<p>Placed Students : 142</p>
+<p>Remaining Students : 38</p>
+<p>Placement Percentage : 78.89%</p>
+<hr />
+</div>
+);
+}
+export default Placement;
+function Company() {
+return (
+<div>
+<h2>Company Offer</h2>
+<p>Company : Infosys</p>
+<p>Basic Salary : ₹5,50,000</p>
+<p>HRA : ₹50,000</p>
+<p>Bonus : ₹25,000</p>
+<p>Total Package : ₹6,25,000</p>
+<hr />
+</div>
+);
+}
+export default Company;
+function Skill() {
+return (
+<div>
+<h2>Skill Progress</h2>
+<p>Total Skills : 12</p>
+<p>Completed Skills : 9</p>
+<p>Pending Skills : 3</p>
+<p>Progress : 75%</p>
+<hr />
+</div>
+);
+}
+export default Skill;
+function Footer() {
+return (
+<div>
+<h3>© 2026 M.V.L.U Placement Cell</h3>
+</div>
+);
+}
+export default Footer;
+App.js
+import Header from "./components/Header";
+import Student from "./components/Student";
+import Eligibility from "./components/Eligibility";
+import Placement from "./components/Placement";
+import Company from "./components/Company";
+import Skill from "./components/Skill";
+import Footer from "./components/Footer";
+function App() {
+return (
+<div>
+<Header />
+<Student />
+<Eligibility />
+<Placement />
+<Company />
+<Skill />
+<Footer />
+</div>
+);
+}
+export default App;
+
+b. Pass data between components using props
+CODE:
+App.jsx
+import Header from "./components/Header";
+import HotelCard from "./components/HotelCard";
+import Footer from "./components/Footer";
+function App() {
+  return (
+    <div>
+      <Header />
+      <HotelCard
+        restaurant="Domino's Pizza"
+        food="Farmhouse Pizza"
+        price={499}
+        discount={20}
+        rating={4.5}
+      />
+      <HotelCard
+        restaurant="McDonald's"
+        food="McAloo Tikki Meal"
+        price={299}
+        discount={15}
+        rating={4.3}
+      />
+      <HotelCard
+        restaurant="Burger King"
+        food="Veg Whopper Combo"
+        price={399}
+        discount={10}
+        rating={4.4}
+      />
+      <Footer />
+    </div>
+  );
+}
+export default App;
+Header.jsx
+function Header() {
+  return (
+    <header>
+      <h1>Online Food Delivery Dashboard</h1>
+      <hr />
+    </header>
+  );
+}
+export default Header;
+Footer.jsx
+function Footer() {
+  return (
+    <footer>
+      <h3>© 2026 Food Delivery App</h3>
+      <h3>Rabiya qureshi T034</h3>
+    </footer>
+  );
+}
+export default Footer;
+HotelCard.jsx
+function HotelCard(props) {
+
+
+    const discount = (props.price * props.discount) / 100;
+    const finalPrice = props.price - discount;
+
+
+    return (
+        <div>
+            <h2>{props.restaurant}</h2>
+            <p>Food Item : {props.food}</p>
+            <p>Original Price : ₹{props.price}</p>
+            <p>Discount : {props.discount}%</p>
+            <p>Discount Amount : ₹{discount}</p>
+            <p><b>Final Price : ₹{finalPrice}</b></p>
+            <p>Rating ⭐ : {props.rating}</p>
+            <hr />
+        </div>
+    );
+}
+export default HotelCard;
+
+
+
+c. Use the useState hook to manage and update data.
+CODE:
+import { useState } from "react";
+function App() {
+    // State Variable
+    const [count, setCount] = useState(0);
+    return (
+        <div>
+            <h1>Button Click Counter</h1>
+            <hr />
+            <h2>User Clicks : {count} Times</h2>
+            <button onClick={() => setCount(count + 1)}>
+                Click Me
+            </button>
+            <h3>Rabiya qureshi T034</h3>
+        </div>
+    );
+}
+export default App;
+
+
+d. Create a form component to accept user input and display it dynamically.
+CODE:
+App.jsx
+import StudentForm from "./Components/StudentForm";
+function App() {
+    return (
+        <div>
+            <StudentForm />
+        </div>
+    );
+}
+export default App;
+StudentForm.jsx
+import { useState } from "react";
+function StudentForm() {
+    // State Variables
+    const [name, setName] = useState("");
+    const [rollNo, setRollNo] = useState("");
+    const [branch, setBranch] = useState("");
+    const [cgpa, setCgpa] = useState("");
+    return (
+        <div>
+            <h1>Student Registration Form</h1>
+            <hr />
+            <label>Student Name : </label>
+            <input
+                type="text"
+                onChange={(e) => setName(e.target.value)}
+            />
+            <br />
+            <label>Roll Number : </label>
+            <input
+                type="text"
+                value={rollNo}
+                onChange={(e) => setRollNo(e.target.value)}
+            />
+            <br />
+            <label>Branch : </label>
+            <input
+                type="text"
+                value={branch}
+                onChange={(e) => setBranch(e.target.value)}
+            />
+            <br />
+            <label>CGPA : </label>
+            <input
+                type="text"
+                value={cgpa}
+                onChange={(e) => setCgpa(e.target.value)}
+            />
+            <hr />
+            <h2>Student Details</h2>
+            <h3>Name : {name}</h3>
+            <h3>Roll Number : {rollNo}</h3>
+            <h3>Branch : {branch}</h3>
+            <h3>CGPA : {cgpa}</h3>
+        </div>
+    );
+}
+export default StudentForm;
+
+
+e. Display a list of items stored in the state using map().
+CODE:
+App.jsx
+import CompanyList from "./components/CompanyList";
+function App() {
+  return (
+    <div>
+      <CompanyList />
+    </div>
+  );
+}
+export default App;
+CompanyList.jsx
+import { useState } from "react";
+
+
+function CompanyList() {
+  const [companies] = useState([
+    "TCS",
+    "Infosys",
+    "Accenture",
+    "Wipro",
+    "Capgemini"
+  ]);
+  return (
+    <div>
+      <h1>Placement Companies</h1>
+      <hr />
+      <ul>
+        {companies.map((company, index) => (
+          <li key={index}>{company}</li>
+        ))}
+      </ul>
+    </div>
+  );
+  }
+export default CompanyList;
+
+
+. Build a small interactive component (e.g., counter or to-do list).
+CODE:
+import { useState } from "react";
+function App() {
+  const [count, setCount] = useState(0);
+  return (
+    <div style={{ textAlign: "center", marginTop: "50px" }}>
+      <h1>React Counter Application</h1>
+      <hr />
+      <h2>Current Count: {count}</h2>
+      <div style={{ display: "flex", gap: "10px", justifyContent: "center" }}>       
+        <button onClick={() => setCount(count + 1)}>
+          Increase
+        </button>
+        &nbsp;
+        <button 
+          onClick={() => setCount(count - 1)} 
+          disabled={count === 0}
+        >
+          Decrease
+        </button>
+        &nbsp;
+        <button onClick={() => setCount(0)}>
+          Reset
+        </button>
+        &nbsp;
+      </div>
+      <h4>Rabiya qureshi T034</h4>
+    </div>
+  );
+}
+export default App;
+
+
+
+App.jsx
+import { useState } from "react";
+import "./App.css";
+function App() {
+  const [tasks, setTasks] = useState([]);
+  const [newTask, setNewTask] = useState("");
+  // Add Task
+  const addTask = () => {
+    if (newTask.trim() !== "") {
+      setTasks([...tasks, newTask]);
+      setNewTask("");
+    }
+  };
+
+
+  // Delete Task
+  const deleteTask = (index) => {
+    const updatedTasks = tasks.filter((_, i) => i !== index);
+    setTasks(updatedTasks);
+  };
+  return (
+    <div className="container">
+      <h1>My To-Do List</h1>
+      <hr />
+      {/* Input Field */}
+      <input
+        type="text"
+        placeholder="Enter new task"
+        value={newTask}
+        onChange={(e) => setNewTask(e.target.value)}
+      />
+      <button onClick={addTask}>Add Task</button>
+      <br></br>
+      {/* Display Tasks */}
+      <ul className="task-list">
+        {tasks.map((task, index) => (
+          <li key={index}>
+            {task}
+            <button
+              className="delete-btn"
+              onClick={() => deleteTask(index)}
+            >
+              Delete
+            </button>
+          </li>
+        ))}
+      </ul>
+      <h4>Rabiya qureshi T034</h4>
+    </div>
+  );
+}
+export default App;
+App.css
+.container {
+  text-align: center;
+  margin-top: 50px;
+}
+/* Input Field */
+input {
+  padding: 8px;
+  font-size: 14px;
+  margin-right: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+/* Add Button */
+button {
+  background-color: #e63946;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover {
+  background-color: #d62828;
+}
+/* Task List with BULLETS */
+.task-list {
+  margin-top: 20px;
+  text-align: left;
+  display: inline-block;
+  list-style-type: disc;   /* 👈 Bullet Points */
+  padding-left: 20px;
+}
+/* Each Task */
+.task-list li {
+  margin: 8px 0;
+  font-size: 16px;
+}
+/* Delete Button */
+.delete-btn {
+  margin-left: 10px;
+  background-color: #555;
+}
+.delete-btn:hover {
+  background-color: #222;
+}
+
+
+
+
+
+
